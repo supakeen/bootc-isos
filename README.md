@@ -1,16 +1,18 @@
 # Bootc-based live ISOs
 
-A PoC of building live ISOs from container images.
+A proof of concept of building ISOs (live, or standalone installer) from
+container images in a more generic way than previously possible.
 
 ## Building ISOs
-Build the container:
+
+Build a container:
 
 ```
 sudo just container bazzite
 sudo just container kinoite
 ```
 
-Then build the ISO:
+Then build an ISO:
 
 ```
 sudo just iso bazzite
@@ -19,17 +21,19 @@ sudo just iso kinoite
 
 ## Building image-builder
 
-For the time being, you need image-builder built with a custom images fork, see
-https://github.com/osbuild/images/pull/2133:
+For the time being, you need `image-builder` built with `images` main branch
+as there has not yet been a release that includes the new stuff.
 
 ```
 git clone https://github.com/osbuild/image-builder-cli
 cd image-builder-cli
-go mod edit -replace github.com/osbuild/images=github.com/ondrejbudai/images@bootc-iso
-go build ./cmd/image-buildercd ..
+go get -u github.com/osbuild/images@main
+go mod vendor
+go build ./cmd/image-builder
+cd ..
 ```
 
-Then use it:
+Then point at it when doing a build:
 
 ```
 sudo just image-builder=./image-builder-cli/image-builder iso bazzite
